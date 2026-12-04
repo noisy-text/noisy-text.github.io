@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W-NUT 2027 · Workshop Day</title>
+<style>
+/* Inter, bundled in fonts/ so the deck looks the same offline */
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('fonts/inter-latin-400.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('fonts/inter-latin-ext-400.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 500; font-display: swap; src: url('fonts/inter-latin-500.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 500; font-display: swap; src: url('fonts/inter-latin-ext-500.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url('fonts/inter-latin-600.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url('fonts/inter-latin-ext-600.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 700; font-display: swap; src: url('fonts/inter-latin-700.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 700; font-display: swap; src: url('fonts/inter-latin-ext-700.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 800; font-display: swap; src: url('fonts/inter-latin-800.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 800; font-display: swap; src: url('fonts/inter-latin-ext-800.woff2') format('woff2'); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+:root {
+  /* Website palette */
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --text: #374151;
+  --heading: #1A2A4A;
+  --muted: #52657A;
+  --soft: #8A9BB0;
+  --line: #DFE5ED;
+  --accent: #2E6DA4;
+  --accent-light: #9CC3EC;
+  --gold: #9CC3EC;          /* accent: the website's light blue (was 2026 gold) */
+  --gold-soft: rgba(156,195,236,.16);
+  --sky: #9CC3EC;           /* blue partner tone; W-NUT 2027 uses it alone */
+  --pale: #E8EFF7;
+  --pale-2: #EEF4FB;
+  --navy: #1A2A4A;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --title: 64px;
+  --body: 40px;
+  --small: 26px;
+  --s: 1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0E1628; color: var(--text); font-family: var(--font); overflow: hidden; }
+
+/* Stage: every slide is a fixed 1920x1080 canvas scaled to fit. */
+.deck { position: fixed; inset: 0; display: grid; place-items: center; }
+.frame { display: none; position: relative; overflow: hidden; width: calc(1920px * var(--s)); height: calc(1080px * var(--s)); box-shadow: 0 2px 12px rgba(0,0,0,.25); }
+.frame.active { display: block; }
+.slide {
+  position: absolute; top: 0; left: 0; width: 1920px; height: 1080px;
+  transform: scale(var(--s)); transform-origin: 0 0;
+  background: var(--bg); color: var(--text); padding: 96px 128px 150px;
+  display: flex; flex-direction: column; gap: 40px;
+}
+
+/* Grid overview (G) */
+body.grid { overflow: auto; }
+body.grid .deck { position: static; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 28px; padding: 40px; min-height: 100%; }
+body.grid .frame { display: block; cursor: pointer; border-radius: 6px; outline: 1px solid #3A4A6A; }
+body.grid .frame.active { outline: 4px solid var(--accent-light); }
+body.grid .frame .label { display: block; }
+.frame .label { display: none; position: absolute; left: 10px; bottom: 8px; font: 600 14px var(--font); color: #fff; background: rgba(26,42,74,.85); padding: 2px 8px; border-radius: 4px; }
+
+/* Typography: one role, one size */
+.eyebrow { font: 700 var(--small)/1.2 var(--font); letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 88px/1.12 var(--font); letter-spacing: -2px; color: var(--heading); text-wrap: balance; }
+h2 { font: 700 var(--title)/1.15 var(--font); letter-spacing: -1px; color: var(--heading); position: relative; padding-bottom: 24px; }
+h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 80px; height: 6px; border-radius: 3px; background: var(--accent); }
+p { font-size: var(--body); line-height: 1.4; }
+.muted { color: var(--muted); }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.grow { flex: 1; min-height: 0; }
+
+/* Now / Next footer, filled from SESSIONS */
+.foot { position: absolute; left: 128px; right: 128px; bottom: 48px; display: flex; justify-content: space-between; gap: 40px; padding-top: 22px; border-top: 2px solid var(--line); font: var(--small)/1.3 var(--font); color: var(--muted); }
+.foot b { color: var(--heading); font-weight: 600; }
+.foot .tag { font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 20px; color: var(--accent); margin-right: 12px; }
+
+/* Openers: the website hero (navy, like the 2027 site header) */
+.slide.hero {
+  justify-content: center; align-items: flex-start; text-align: left; gap: 36px; color: #fff;
+  background: radial-gradient(ellipse at 75% 85%, rgba(46,109,164,.35) 0%, rgba(46,109,164,0) 60%),
+    linear-gradient(160deg, #0c162d 0%, #1a2a4a 100%);
+}
+.slide.hero h1, .slide.hero h2 { color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.45); max-width: 1450px; text-wrap: initial; }
+.slide.hero h2 { font-size: 80px; padding-bottom: 0; }
+.slide.hero h2::after { display: none; }
+.slide.hero .acr { color: var(--gold); white-space: nowrap; }
+.slide.hero.finale .acr { color: var(--sky); }
+.slide.hero .acr.line { display: block; }
+.slide.hero .lead { color: rgba(255,255,255,.88); max-width: 1300px; }
+.slide.hero .lead b { color: #fff; }
+.slide.finale { gap: 40px; }
+.slide.finale .pill { color: #fff; }
+.slide.hero.finale { background: radial-gradient(ellipse at 75% 85%, rgba(46,109,164,.35) 0%, rgba(46,109,164,0) 60%), linear-gradient(160deg, #0C162D 0%, #1A2A4A 100%); }
+.slide.finale > :not(.bridge) { position: relative; z-index: 1; }
+.slide.hero.finale { justify-content: flex-start; padding-top: 150px; }
+.bridge { position: absolute; right: 0; bottom: 0; width: 1250px; height: auto; z-index: 0; opacity: .5;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%);
+  mask-image: linear-gradient(to right, transparent, #000 25%); }
+.bridge path { fill: none; stroke: #9CC3EC; stroke-width: 3; stroke-linecap: round; }
+.bridge .thin { stroke-width: 1.4; opacity: .7; }
+.bridge .cable { stroke-width: 4; }
+.bridge .hill { fill: rgba(156,195,236,.08); stroke-width: 1.5; opacity: .6; }
+.bridge .water { stroke-width: 1.5; opacity: .45; }
+.slide.finale h1 { font-size: 128px; line-height: 1.08; letter-spacing: -3px; }
+.slide.finale .lead { font-size: 38px; }
+.pill { display: inline-block; color: var(--gold); font: 700 var(--small)/1.2 var(--font); letter-spacing: 3px; text-transform: uppercase; }
+.meta { display: flex; flex-wrap: wrap; gap: 40px 110px; list-style: none; margin-top: 12px; }
+.meta li { display: flex; align-items: flex-start; gap: 26px; color: rgba(255,255,255,.88); font-size: 32px; line-height: 1.4; }
+.meta svg { width: 54px; height: 54px; flex-shrink: 0; margin-top: 6px; color: #fff; }
+.meta strong { display: block; font-size: 42px; color: #fff; }
+.meta small { display: block; font-size: 32px; }
+.slide.hero .foot { border-top-color: rgba(255,255,255,.18); color: rgba(255,255,255,.75); text-align: left; }
+.slide.hero .foot b { color: #fff; }
+.slide.hero .foot .tag { color: var(--gold); }
+
+/* Keynote intro: portrait beside the talk */
+.speaker { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 80px; align-items: center; text-align: left; max-width: 1640px; }
+.speaker img { width: 440px; height: 440px; border-radius: 50%; object-fit: cover; border: 10px solid rgba(255,255,255,.9); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+.speaker .talk { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
+.slide.hero .speaker h2 { font-size: 66px; line-height: 1.15; }
+.speaker .who, .speaker .chair, .slide.hero .lead, .meta li { text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.speaker .who { font-size: 44px; color: #fff; }
+.speaker .who b { font-weight: 700; }
+.speaker .who span { color: rgba(255,255,255,.8); }
+.speaker .chair { font-size: 32px; color: rgba(255,255,255,.75); }
+
+/* Best paper awards: centred, light blue on deep navy, set apart from the photo openers */
+.slide.hero.award {
+  align-items: center; text-align: center; gap: 40px; padding-bottom: 96px;
+  background: radial-gradient(ellipse at 50% 38%, rgba(156,195,236,.12) 0%, rgba(156,195,236,0) 55%),
+    linear-gradient(160deg, #0C162D 0%, #14213D 55%, #0C162D 100%);
+}
+.slide.award::before { content: ""; position: absolute; inset: 24px; border: 1px solid rgba(156,195,236,.2); border-radius: 18px; pointer-events: none; }
+.slide.award .pill { display: flex; align-items: center; gap: 20px; }
+.slide.award .pill::before, .slide.award .pill::after { content: ""; width: 64px; height: 1px; background: var(--gold); opacity: .45; }
+.slide.award h2 { font-size: 72px; line-height: 1.15; max-width: 1550px; text-wrap: balance; }
+.slide.award .who { font-size: 40px; color: rgba(255,255,255,.8); }
+.slide.award .foot { display: none; }
+
+/* Cards */
+.cards { display: grid; gap: 32px; }
+.cards.c3 { grid-template-columns: repeat(3, 1fr); }
+.cards.c4 { grid-template-columns: repeat(4, 1fr); }
+.cards.c2 { grid-template-columns: repeat(2, 1fr); }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 40px 44px; box-shadow: 0 2px 4px rgba(15,25,50,.04); }
+.card.top { border-top: 6px solid var(--accent); }
+.card h3 { font: 700 40px/1.25 var(--font); color: var(--heading); margin-bottom: 20px; }
+.card ul { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.card li { font-size: 30px; line-height: 1.35; padding-left: 30px; position: relative; color: var(--text); }
+.card li::before { content: ""; position: absolute; left: 0; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.card p { font-size: 32px; }
+.card .k { font: 700 var(--small)/1.2 var(--font); letter-spacing: 2px; text-transform: uppercase; color: var(--soft); margin-bottom: 14px; }
+
+/* Numbers */
+.stat { text-align: left; }
+.stat b { display: block; font: 700 150px/1 var(--font); letter-spacing: -4px; color: var(--accent); margin-bottom: 18px; }
+.stat span { font-size: 36px; color: var(--heading); font-weight: 600; }
+
+/* Day at a glance */
+.agenda { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 2px solid var(--line); border-radius: 20px; overflow: hidden; font-size: 30px; }
+.agenda td { padding: 15px 32px; border-bottom: 2px solid var(--line); vertical-align: middle; }
+.agenda tr:last-child td { border-bottom: 0; }
+.agenda td:first-child { width: 300px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+.agenda td:last-child { width: 260px; text-align: right; color: var(--muted); white-space: nowrap; }
+.agenda tr.key td { background: var(--pale-2); }
+.agenda tr.key td:first-child { box-shadow: inset 8px 0 0 var(--accent); color: var(--heading); font-weight: 700; }
+.agenda tr.key td:nth-child(2) { color: var(--heading); font-weight: 600; }
+.agenda small { display: block; font-size: 24px; color: var(--muted); font-weight: 400; }
+
+/* Placeholders that must be filled in before the day */
+.tba { display: inline-block; padding: 2px 16px; border: 3px dashed #D9822B; border-radius: 10px; background: #FFF4E5; color: #8A4B0F; font-weight: 600; }
+
+/* Breaks */
+.slide.pause { justify-content: center; align-items: center; text-align: center; gap: 28px; }
+.slide.pause h2 { font-size: 110px; padding-bottom: 36px; }
+.slide.pause h2::after { left: 50%; margin-left: -60px; width: 120px; }
+.back { font-size: 56px; color: var(--heading); }
+.back b { color: var(--accent); }
+.until { font-size: 40px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Q&A: the speaker card, as on the website */
+.qa-card { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 72px; align-items: center; padding: 64px 72px; margin-bottom: 20px; }
+.qa-card img { width: 380px; height: 380px; border-radius: 50%; object-fit: cover; border: 8px solid #F6F8FB; box-shadow: 0 0 0 2px var(--line), 0 8px 28px rgba(23,56,94,.12); }
+.qa-card .qa-title { font: 700 56px/1.2 var(--font); letter-spacing: -1px; color: var(--heading); text-wrap: balance; }
+.qa-card .qa-who { font-size: 40px; color: var(--muted); margin-top: 28px; }
+.qa-card .qa-who b { color: var(--heading); font-weight: 600; }
+.qa-card .qa-chair { font-size: 32px; color: var(--muted); margin-top: 12px; }
+
+/* Oral talks: all on one slide, schedule-style without the room column */
+.timeline.orals li { grid-template-columns: 220px minmax(0,1fr); font-size: 26px; padding-bottom: 12px; }
+.timeline.orals .event small { font-size: 21px; }
+
+/* Poster list */
+.posters { columns: 2; column-gap: 72px; }
+.posters li { break-inside: avoid; list-style: none; display: grid; grid-template-columns: 56px 1fr; gap: 4px 12px; margin-bottom: 22px; }
+.posters li b { grid-row: span 2; font: 700 26px/1.4 var(--font); color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.posters .t { font: 600 26px/1.3 var(--font); color: var(--heading); }
+.posters .a { font-size: 22px; line-height: 1.3; color: var(--muted); }
+
+/* Overview card (website intro) */
+.overview { position: relative; overflow: hidden; isolation: isolate; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 36px;
+  padding: 80px 88px; background: #fff; border: 2px solid var(--line); border-radius: 28px; }
+.overview h2 { font-size: 76px; line-height: 1.2; padding-bottom: 0; max-width: 1400px; text-wrap: balance; }
+.overview h2::after { display: none; }
+.overview p { max-width: 1150px; font-size: 40px; line-height: 1.5; }
+.overview > :not(img) { position: relative; z-index: 1; }
+.overview .welcome { font: 600 34px/1.2 var(--font); letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+.overview .welcome b { color: var(--heading); }
+.overview img { position: absolute; right: 0; bottom: 0; width: 68%; height: auto; z-index: 0; opacity: .35; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 88%, transparent);
+  mask-composite: intersect; }
+
+/* Schedule timeline (website agenda) */
+.timeline { list-style: none; background: #fff; border: 2px solid var(--line); border-radius: 28px; padding: 28px 52px; }
+.timeline li { position: relative; display: grid; grid-template-columns: 270px minmax(0,1fr) 230px; gap: 24px; align-items: start; padding: 0 0 14px 60px; font-size: 27px; line-height: 1.3; }
+.timeline li::before { content: ''; position: absolute; left: 13px; top: 30px; bottom: -14px; width: 4px; background: #C5D8F0; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:last-child::before { display: none; }
+.timeline li::after { content: ''; position: absolute; left: 0; top: 14px; width: 30px; height: 30px; border: 4px solid var(--accent); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px #fff; }
+.timeline li.break::after { background: #fff; }
+.timeline .time { padding-top: 7px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timeline .event { padding: 7px 22px; border: 2px solid #EDF2F8; border-radius: 10px; color: var(--heading); font-weight: 600; }
+.timeline .break .event { background: var(--pale-2); border-color: var(--pale-2); font-weight: 400; }
+.timeline .event small { display: block; font-size: 21px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.timeline .room { padding-top: 7px; font-size: 24px; font-weight: 600; color: var(--accent); white-space: nowrap; text-align: left; }
+
+/* Accepted papers: one count, two sessions */
+.papers-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px; align-items: stretch; margin-bottom: 20px; }
+.papers-count { display: flex; flex-direction: column; justify-content: center; padding: 56px 64px; }
+.papers-count b { font: 700 200px/1 var(--font); letter-spacing: -2px; color: var(--accent); }
+.papers-count span { font: 700 48px/1.2 var(--font); color: var(--heading); margin-top: 16px; }
+.papers-count p { font-size: 32px; color: var(--muted); margin-top: 14px; }
+.papers-sessions { display: flex; flex-direction: column; justify-content: center; padding: 56px 64px; }
+.papers-sessions .k { margin-bottom: 28px; }
+.timeline.mini { border: 0; padding: 0; border-radius: 0; }
+.timeline.mini li { grid-template-columns: 250px minmax(0, 1fr); font-size: 36px; padding-bottom: 36px; }
+.timeline.mini li::before { top: 36px; bottom: -6px; }
+.timeline.mini li::after { top: 18px; }
+.timeline.mini .time { padding-top: 12px; }
+.timeline.mini .event { padding: 12px 28px; }
+.timeline.mini .event small { font-size: 26px; margin-top: 4px; }
+
+/* Invited talk cards (opening) */
+.talk-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 36px 40px; }
+.talk-card img { width: 210px; height: 210px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 0 0 2px var(--line), 0 8px 24px rgba(15,25,50,.1); margin-bottom: 8px; }
+.talk-when { font-size: 30px; color: var(--heading); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.talk-when .room { font-size: 24px; font-weight: 600; color: var(--accent); background: var(--pale); border-radius: 8px; padding: 4px 16px; }
+.talk-title { font: 700 32px/1.3 var(--font); color: var(--heading); }
+.talk-who { font-size: 26px; color: var(--muted); margin-top: auto; }
+
+/* Thank you: 2 x 2 grid, number beside its label */
+.thanks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 1fr); align-self: center; width: 100%; max-width: 1600px; padding: 0; margin: 0 auto 20px; }
+.thanks > div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 36px; padding: 44px 48px; }
+.thanks > div:nth-child(odd) { border-right: 2px solid var(--line); }
+.thanks > div:nth-child(-n+2) { border-bottom: 2px solid var(--line); }
+.thanks b { font: 700 160px/1 var(--font); letter-spacing: -2px; color: var(--accent); text-align: right; font-variant-numeric: tabular-nums; }
+.thanks span { font: 600 40px/1.25 var(--font); color: var(--heading); }
+
+/* Organizers: 4 x 2 grid, photo above name; contact as a separate panel */
+.orgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center; gap: 36px 40px; margin-bottom: 12px; }
+.org { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; min-width: 0; }
+.org img { width: 196px; height: 196px; flex-shrink: 0; border-radius: 50%; object-fit: cover; border: 5px solid rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.org b { display: block; font: 700 32px/1.2 var(--font); color: #fff; white-space: nowrap; }
+.org span { display: block; font-size: 24px; line-height: 1.3; color: var(--muted); margin-top: 4px; }
+.org.contact { align-self: center; align-items: flex-start; text-align: left; gap: 0; padding: 40px 40px 36px;
+  border: 2px solid rgba(156,195,236,.55); border-radius: 24px; background: rgba(156,195,236,.07); }
+.contact-label { display: flex; align-items: center; gap: 12px; font: 700 22px/1 var(--font); letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.contact-label svg { width: 30px; height: 30px; }
+.contact-mail { margin-top: 22px; font: 700 34px/1.2 var(--font); color: #fff; white-space: nowrap; }
+.contact-name { margin-top: 8px; font-size: 26px; color: var(--muted); }
+
+/* Program committee names */
+.pc { list-style: none; columns: 5; column-gap: 40px; font-size: 22px; line-height: 1.55; color: var(--heading); }
+.pc li { break-inside: avoid; }
+
+.slide h2.posters-title, .slide h2.orals-title { font-size: 52px; }
+.slide:has(.posters-title) .foot, .slide:has(.orals-title) .foot { left: 128px; right: 128px; }
+.posters.readable { column-gap: 56px; padding: 0; --ps: 22px; }
+.posters.readable li { grid-template-columns: 36px 1fr; gap: 0 10px; margin-bottom: 9px; }
+.posters.readable li b { grid-row: auto; font-size: var(--ps); line-height: 1.24; color: var(--accent); }
+.posters.readable .t { font: 500 var(--ps)/1.24 var(--font); color: rgba(255,255,255,.92); }
+.posters.readable .t strong { font-weight: 800; color: #fff; }
+
+/* Organizers */
+.people { display: grid; grid-template-columns: repeat(7, 1fr); gap: 24px; }
+.person { text-align: center; }
+.person img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 0 0 2px var(--line), 0 8px 24px rgba(15,25,50,.1); margin-bottom: 18px; }
+.person b { display: block; font-size: 28px; color: var(--heading); line-height: 1.25; }
+.person span { display: block; font-size: 22px; color: var(--muted); line-height: 1.35; margin-top: 6px; }
+.thanks-pc { text-align: center; font-size: 36px; color: var(--heading); }
+.thanks-pc b { color: var(--accent); }
+
+/* Build steps: revealed one at a time with → / space */
+.step { opacity: 0; transform: translateY(14px); transition: opacity .4s ease, transform .4s ease; }
+.step.shown { opacity: 1; transform: none; }
+body.grid .step { opacity: 1; transform: none; }
+
+/* Chrome */
+.chrome { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; transition: opacity .3s; }
+body.idle .chrome { opacity: 0; }
+body.grid .chrome { opacity: 1; }
+.progress { height: 4px; background: rgba(255,255,255,.12); }
+.progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.bar { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); }
+.bar .count { font: 14px var(--font); color: var(--muted); margin-right: auto; }
+.bar button { font: 13px var(--font); color: var(--heading); background: #fff; border: 1px solid #CBD5E1; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.bar button:hover { background: var(--pale); }
+.bar kbd { font: 11px ui-monospace, monospace; color: var(--muted); margin-left: 6px; }
+.help { position: fixed; inset: 0; z-index: 20; display: none; place-items: center; background: rgba(10,18,40,.5); }
+.help.open { display: grid; }
+.help div { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 36px; font-size: 16px; line-height: 2; color: var(--heading); }
+.help kbd { font: 600 14px ui-monospace, monospace; background: var(--pale); border-radius: 4px; padding: 2px 8px; margin-right: 10px; }
+aside.notes { display: none; }
+
+/* ===== Dark theme for body slides: the final slide's look ===== */
+.slide:not(.hero) {
+  --heading: #FFFFFF;
+  --text: rgba(255,255,255,.86);
+  --muted: rgba(255,255,255,.66);
+  --soft: rgba(255,255,255,.5);
+  --line: rgba(255,255,255,.14);
+  --accent: var(--gold);
+  --accent-2: var(--sky);
+  --pale: rgba(156,195,236,.14);
+  --pale-2: rgba(156,195,236,.10);
+  --card: transparent;
+  color: var(--text);
+  background: radial-gradient(ellipse at 85% 95%, rgba(156,195,236,.14) 0%, rgba(156,195,236,0) 55%),
+    radial-gradient(ellipse at 15% 0%, rgba(46,109,164,.28) 0%, rgba(46,109,164,0) 55%),
+    linear-gradient(160deg, #0C162D 0%, #1A2A4A 100%);
+}
+.slide:not(.hero) h2 { color: #fff; padding-bottom: 0; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+.slide:not(.hero) h2::after { display: none; }
+.slide:not(.hero) .eyebrow { color: var(--accent); }
+.slide:not(.hero) .card { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+
+/* Welcome */
+.overview { background: transparent; border: 0; border-radius: 0; padding: 0; gap: 40px; }
+.overview h2 { font-size: 96px; line-height: 1.08; letter-spacing: -2px; max-width: none; }
+.overview h2 span { color: var(--accent); }
+.overview .welcome { color: #fff; font-size: 30px; }
+.overview .welcome b { color: #fff; }
+.overview p:not(.welcome) { color: var(--text); max-width: 1100px; }
+
+/* Invited talks: three columns split by thin lines */
+.talk-card { padding: 8px 48px; border-left: 2px solid var(--line) !important; }
+.talk-card:first-child { border-left: 0 !important; padding-left: 0; }
+.talk-card .talk-who { margin-top: 6px; }
+.slide:has(.talk-card) .cards.c3 { align-content: center; align-items: start; margin-bottom: 20px; }
+.talk-card img { border-color: rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.talk-when .room { background: var(--pale); color: var(--accent-2); }
+
+/* Schedule: open timeline, no container */
+.timeline { background: transparent; border: 0; border-radius: 0; padding: 0; }
+.timeline li::before { background: rgba(156,195,236,.35); }
+.slide:not(.hero) .timeline .room { color: var(--accent-2); }
+.timeline li::after { box-shadow: 0 0 0 6px #10203D; }
+.timeline li.break::after { background: #10203D; }
+.timeline .event { border-color: var(--line); }
+
+/* Live agenda: the running item sits in the middle as a large card; the list slides to keep it there */
+.agenda-view { position: relative; flex: 1; min-height: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.timeline.live { position: relative; transition: transform .9s cubic-bezier(.3,.7,.2,1); }
+.timeline.live li { grid-template-columns: 270px minmax(0,1fr) 340px; font-size: 32px; padding-bottom: 18px; transition: opacity .6s ease; }
+.timeline.live li::before { bottom: -18px; }
+.timeline.live .status { padding-top: 7px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timeline.live .status b { color: var(--gold); font-weight: 700; }
+.timeline.live li.past { opacity: .4; }
+.timeline.live .event small { display: inline; font: inherit; color: inherit; margin: 0; }
+/* Only the item in focus (running, or next up) is shown large, with the one after it as "Up next" */
+.timeline.live li:not(.focus):not(.next) { opacity: 0; }
+.timeline.live li.next { padding-top: 20px; }
+.timeline.live li.next::before { display: none; }
+.timeline.live li.next::after { display: none; }
+.timeline.live li.next .time::before { content: 'Up next'; display: block; margin: -34px 0 8px; font: 700 20px/1 var(--font); letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.timeline.live li.focus { grid-template-columns: minmax(0,1fr) auto; grid-template-areas: "time status" "event event"; align-items: center; gap: 8px 24px; padding-bottom: 34px; }
+.timeline.live li.focus::after { top: 40px; }
+.timeline.live li.focus::before { display: none; }
+.timeline.live li.focus .time { grid-area: time; padding-top: 0; font-size: 44px; font-weight: 600; color: #fff; }
+.timeline.live li.focus .status { grid-area: status; padding-top: 0; font-size: 40px; line-height: 1; color: rgba(255,255,255,.75); }
+.timeline.live li.focus .status b { font-size: 110px; letter-spacing: -3px; }
+.timeline.live li.focus .status strong { font-size: 64px; font-weight: 700; color: #fff; letter-spacing: -1px; }
+.timeline.live li.focus .event { grid-area: event; padding: 16px 32px; font-size: 96px; line-height: 1.15; font-weight: 700; letter-spacing: -2px;
+  white-space: nowrap; overflow: hidden; }
+.timeline.live li.now .event { border-color: var(--gold); background: var(--gold-soft); }
+.timeline.live li.now::after { border-color: var(--gold); background: var(--gold); }
+.timeline.live li.focus .event small { font-size: 44px; font-weight: 600; letter-spacing: 0; }
+.timeline.live li.focus > span { animation: card-in .8s ease both; }
+/* While an item runs, the agenda shows it full screen in the keynote style: a keynote's own slide,
+   or a title card for the other items, with the time and what's next along the bottom */
+.slide.spot-mode { background: radial-gradient(ellipse at 75% 85%, rgba(46,109,164,.35) 0%, rgba(46,109,164,0) 60%),
+    linear-gradient(160deg, #0c162d 0%, #1a2a4a 100%); }
+.agenda-view, .agenda-spot { transition: opacity .8s ease; }
+.slide.spot-mode .agenda-view { opacity: 0; }
+.agenda-spot { position: absolute; inset: 0; padding: 140px 128px 72px; display: flex; flex-direction: column; justify-content: center; gap: 56px; opacity: 0; pointer-events: none; }
+.slide.spot-mode .agenda-spot { opacity: 1; }
+.agenda-spot .speaker h2 { font-size: 64px; line-height: 1.15; padding-bottom: 0; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.45); }
+.agenda-spot .speaker h2::after { display: none; }
+.agenda-spot .speaker img { width: 400px; height: 400px; }
+.agenda-spot .speaker { grid-template-columns: 400px minmax(0, 1fr); }
+.kn-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; padding-top: 32px; border-top: 2px solid rgba(255,255,255,.18); }
+.kn-left { font: 600 40px/1 var(--font); color: rgba(255,255,255,.8); white-space: nowrap; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.kn-left b, .kn-left strong { font-size: 120px; font-weight: 700; letter-spacing: -3px; color: var(--gold); font-variant-numeric: tabular-nums; margin-right: 12px; }
+.kn-next { text-align: right; font-size: 36px; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+.kn-next .kn-label { display: block; margin-bottom: 10px; font: 700 20px/1 var(--font); letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.kn-next span { color: rgba(255,255,255,.75); }
+.kn-next small { font: inherit; }
+.spot .pill { margin-bottom: 28px; }
+.spot h1 { font-size: 128px; line-height: 1.05; letter-spacing: -3px; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.45); }
+.spot .lead { margin-top: 36px; font-size: 44px; line-height: 1.35; color: rgba(255,255,255,.88); text-shadow: 0 2px 12px rgba(0,0,0,.6); max-width: 1400px; }
+/* Agenda buttons, bottom centre; they fade out with the deck toolbar when the mouse is idle */
+.agenda-ctl { position: absolute; left: 50%; bottom: 84px; z-index: 3; display: flex; gap: 12px; transform: translateX(-50%); transition: opacity .3s; }
+.agenda-ctl button { font: 600 24px/1 var(--font); color: #fff; background: rgba(10,18,40,.6); border: 2px solid rgba(255,255,255,.25); border-radius: 999px; padding: 12px 28px; cursor: pointer; }
+.agenda-ctl button:hover { border-color: var(--gold); }
+.agenda-ctl button.on { background: var(--gold); border-color: var(--gold); color: #10203D; }
+body.idle .agenda-ctl { opacity: 0; pointer-events: none; }
+@keyframes card-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+
+/* Accepted papers */
+.papers-split { gap: 0; }
+.papers-count { padding: 0 64px 0 0; border-right: 2px solid var(--line) !important; }
+.papers-sessions { padding: 0 0 0 80px; }
+.papers-count b { font-size: 240px; }
+
+/* Q&A: no box */
+.qa-card { padding: 0; }
+.qa-card img { border-color: rgba(255,255,255,.9); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+
+/* Thank you: numbers on the background */
+
+/* People and lists */
+.person img { border-color: rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.thanks-pc b { color: var(--accent); }
+
+/* Top-right corner: talk countdown (keynotes) beside the live clock */
+.corner { position: absolute; top: 56px; right: 128px; z-index: 2; display: flex; align-items: center; gap: 16px; }
+.clock { font: 700 56px/1 var(--font); letter-spacing: -1px; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.clock span { margin-left: 2px; font-size: .6em; font-weight: 600; letter-spacing: 0; color: var(--gold); }
+.slide.finale > .corner { position: absolute; }
+.slide:has(.posters-title) .corner, .slide:has(.orals-title) .corner { top: 36px; right: 88px; }
+.slide:has(.posters-title) .clock, .slide:has(.orals-title) .clock { font-size: 36px; }
+.countdown { display: flex; align-items: baseline; gap: 14px;
+  padding: 12px 26px; border-radius: 14px; background: rgba(10,18,40,.55); border: 2px solid rgba(156,195,236,.35);
+  font: 600 26px/1.1 var(--font); color: rgba(255,255,255,.75); font-variant-numeric: tabular-nums; }
+.countdown:empty { display: none; }
+.countdown b { font-size: 48px; font-weight: 700; color: var(--gold); letter-spacing: -1px; }
+.countdown.warn { border-color: rgba(242,139,107,.6); }
+.countdown.warn b { color: #F28B6B; }
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline.live, .timeline.live li, .timeline.live li * { transition: none !important; animation: none !important; }
+  .step, .progress i { transition: none !important; }
+}
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: #fff; }
+  .chrome, .help, .clock, .agenda-ctl { display: none !important; }
+  .deck { position: static; display: block; }
+  .frame { display: block !important; width: 1920px; height: 1080px; break-after: page; outline: none !important; box-shadow: none; }
+  .frame .label { display: none !important; }
+  .slide { transform: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .step { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+/* Golden Gate line art from the website header, on the opening slide */
+.hero-art { position: absolute; right: 128px; bottom: 130px; width: 860px; height: auto; opacity: .55; pointer-events: none; z-index: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%); mask-image: linear-gradient(to right, transparent 0%, #000 22%); }
+.slide.hero > :not(.hero-art):not(.corner):not(.foot) { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- ============ START ============ -->
+<!-- W-NUT 2027 deck: a blank copy of the 2026 deck. The day's items are kept; names, titles and times
+     are TBA until they are known. Fill in the slides, SESSIONS, PAPERS and the live agenda below. -->
+
+<section class="slide hero" data-title="Doors open" data-session="doors">
+  <img class="hero-art" src="../image/golden-gate.svg" alt="">
+  <span class="pill">NAACL 2027 Workshop</span>
+  <h1>The 12th Workshop on<br>Natural User-generated Text <span class="acr line">(W-NUT)</span></h1>
+  <ul class="meta">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3v3H8z"/></svg><span><strong>Date TBA</strong><small>collocated with NAACL 2027</small></span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg><span><strong>Room TBA</strong><small>Venue TBA<br>San Francisco, USA</small></span></li>
+  </ul>
+  <p class="lead">Today's program: <b>TBA</b><span data-until="TBA" data-sep=" · "></span></p>
+  <aside class="notes">[Leave on screen while people arrive. The countdown uses this laptop's clock, so check it is on San Francisco time.] [Opening words, to be added.]</aside>
+</section>
+
+<section class="slide" data-title="Welcome" data-session="opening">
+  <div class="overview">
+    <p class="welcome">Welcome to <b>W-NUT 2027</b> · 12th edition</p>
+    <h2>From Noisy Text to<br><span>Real-World Applications of LLMs</span></h2>
+    <p>W-NUT is a workshop about language as people actually write it: on social media, in forums, chats and reviews.</p>
+  </div>
+  <aside class="notes">[Welcome speech, to be added.]</aside>
+</section>
+
+<section class="slide" data-title="Accepted Papers" data-session="opening">
+  <div class="head"><p class="eyebrow">W-NUT 2027</p><h2>Accepted Papers</h2></div>
+  <div class="papers-split grow">
+    <div class="card papers-count">
+      <b>TBA</b>
+      <span>accepted papers</span>
+      <p>presented today as oral talks and posters</p>
+    </div>
+    <div class="card papers-sessions">
+      <p class="k">Where to see them</p>
+      <ol class="timeline mini">
+        <li><span class="time">TBA</span><span class="event">Oral presentations</span></li>
+        <li><span class="time">TBA</span><span class="event">Poster session</span></li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes">[Accepted papers notes, to be added.]</aside>
+</section>
+
+<section class="slide" data-title="Invited Talks" data-session="opening">
+  <div class="head"><p class="eyebrow">W-NUT 2027</p><h2>Invited Talks</h2></div>
+  <div class="cards c3 grow">
+    <div class="card talk-card">
+      <img src="../image/placeholder-person.svg" alt="">
+      <p class="talk-when"><b>TBA</b> <span class="room">Room TBA</span></p>
+      <p class="talk-title">Talk title to be announced</p>
+      <p class="talk-who">Speaker TBA · Institution TBA</p>
+    </div>
+    <div class="card talk-card">
+      <img src="../image/placeholder-person.svg" alt="">
+      <p class="talk-when"><b>TBA</b> <span class="room">Room TBA</span></p>
+      <p class="talk-title">Talk title to be announced</p>
+      <p class="talk-who">Speaker TBA · Institution TBA</p>
+    </div>
+    <div class="card talk-card">
+      <img src="../image/placeholder-person.svg" alt="">
+      <p class="talk-when"><b>TBA</b> <span class="room">Room TBA</span></p>
+      <p class="talk-title">Talk title to be announced</p>
+      <p class="talk-who">Speaker TBA · Institution TBA</p>
+    </div>
+  </div>
+  <aside class="notes">[Invited talks overview, to be added.]</aside>
+</section>
+
+<section class="slide" data-title="Workshop Schedule" data-session="opening" style="gap:28px">
+  <div class="head"><p class="eyebrow">Date TBA</p><h2>Workshop Schedule</h2></div>
+  <ol class="timeline">
+    <li class="break"><span class="time">TBA</span><span class="event">Welcome</span><span class="room"></span></li>
+    <li><span class="time">TBA</span><span class="event">Keynote 1 · Speaker TBA</span><span class="room">Room TBA</span></li>
+    <li class="break"><span class="time">TBA</span><span class="event">Coffee break &amp; networking</span><span class="room"></span></li>
+    <li><span class="time">TBA</span><span class="event">Oral presentations</span><span class="room"></span></li>
+    <li class="break"><span class="time">TBA</span><span class="event">Lunch</span><span class="room"></span></li>
+    <li><span class="time">TBA</span><span class="event">Keynote 2 · Speaker TBA</span><span class="room">Room TBA</span></li>
+    <li><span class="time">TBA</span><span class="event">Poster session</span><span class="room">Boards TBA</span></li>
+    <li><span class="time">TBA</span><span class="event">Keynote 3 · Speaker TBA</span><span class="room">Room TBA</span></li>
+    <li><span class="time">TBA</span><span class="event">Closing &amp; next steps</span><span class="room"></span></li>
+  </ol>
+  <aside class="notes">[Schedule walkthrough, to be added.]</aside>
+</section>
+
+<!-- ============ KEYNOTE 1 ============ -->
+
+<section class="slide hero" data-title="Keynote 1" data-session="k1">
+  <p class="countdown" data-from="TBA" data-to="TBA" aria-live="off"></p>
+  <div class="speaker">
+    <img src="../image/placeholder-person.svg" alt="">
+    <div class="talk">
+      <span class="pill">Keynote 1</span>
+      <h2>Talk title to be announced</h2>
+      <p class="who"><b>Speaker TBA</b> <span>· Institution TBA</span></p>
+      <p class="chair">Chair: TBA</p>
+    </div>
+  </div>
+  <aside class="notes">[Chair notes: speaker introduction, to be added.]</aside>
+</section>
+
+<section class="slide pause" data-title="Coffee break" data-session="coffee1">
+  <p class="eyebrow">TBA</p>
+  <h2>Coffee break</h2>
+  <p class="back">Back at <b>TBA</b> for the oral presentations</p>
+  <p class="until" data-until="TBA"></p>
+  <aside class="notes">[Leave on screen during the break.]</aside>
+</section>
+
+<!-- ============ ORAL SESSION ============ -->
+
+<section class="slide hero" data-title="Oral presentations" data-session="oral">
+  <h1>Oral presentations</h1>
+  <aside class="notes">[Session chair notes, to be added.]</aside>
+</section>
+
+<section data-generate="orals"></section>
+
+<section class="slide pause" data-title="Lunch" data-session="lunch">
+  <p class="eyebrow">TBA</p>
+  <h2>Lunch</h2>
+  <p class="back">Back at <b>TBA</b> for Keynote 2</p>
+  <p class="until" data-until="TBA"></p>
+  <aside class="notes">[Lunch notes, to be added.]</aside>
+</section>
+
+<!-- ============ KEYNOTE 2 ============ -->
+
+<section class="slide hero" data-title="Keynote 2" data-session="k2">
+  <p class="countdown" data-from="TBA" data-to="TBA" aria-live="off"></p>
+  <div class="speaker">
+    <img src="../image/placeholder-person.svg" alt="">
+    <div class="talk">
+      <span class="pill">Keynote 2</span>
+      <h2>Talk title to be announced</h2>
+      <p class="who"><b>Speaker TBA</b> <span>· Institution TBA</span></p>
+      <p class="chair">Chair: TBA</p>
+    </div>
+  </div>
+  <aside class="notes">[Chair notes: speaker introduction, to be added.]</aside>
+</section>
+
+<!-- ============ POSTERS ============ -->
+
+<section class="slide pause" data-title="Poster session" data-session="posters">
+  <p class="eyebrow">TBA</p>
+  <h2>Poster session</h2>
+  <p class="back">Boards <b>TBA</b></p>
+  <p class="until">Back here at TBA for Keynote 3</p>
+  <aside class="notes">[Leave on screen during the posters.]</aside>
+</section>
+
+<section data-generate="posters"></section>
+
+<!-- ============ KEYNOTE 3 ============ -->
+
+<section class="slide hero" data-title="Keynote 3" data-session="k3">
+  <p class="countdown" data-from="TBA" data-to="TBA" aria-live="off"></p>
+  <div class="speaker">
+    <img src="../image/placeholder-person.svg" alt="">
+    <div class="talk">
+      <span class="pill">Keynote 3</span>
+      <h2>Talk title to be announced</h2>
+      <p class="who"><b>Speaker TBA</b> <span>· Institution TBA</span></p>
+      <p class="chair">Chair: TBA</p>
+    </div>
+  </div>
+  <aside class="notes">[Chair notes: speaker introduction, to be added.]</aside>
+</section>
+
+<!-- ============ END ============ -->
+
+<section class="slide" data-title="Thank you" data-session="closing">
+  <div class="head"><p class="eyebrow">Closing</p><h2>Thank you</h2></div>
+  <div class="card thanks grow">
+    <div><b>TBA</b><span>invited speakers</span></div>
+    <div><b>TBA</b><span>papers and their authors</span></div>
+    <div><b>TBA</b><span>organizers</span></div>
+    <div><b>TBA</b><span>program committee members</span></div>
+  </div>
+  <aside class="notes">[Closing thanks, to be added.]</aside>
+</section>
+
+<section class="slide" data-title="Organizers" data-session="closing">
+  <div class="head"><p class="eyebrow">Thank you</p><h2>Organizers</h2></div>
+  <div class="orgs grow">
+    <div class="org"><img src="../image/placeholder-person.svg" alt=""><div><b>Name TBA</b><span>Institution TBA</span></div></div>
+    <div class="org"><img src="../image/placeholder-person.svg" alt=""><div><b>Name TBA</b><span>Institution TBA</span></div></div>
+    <div class="org"><img src="../image/placeholder-person.svg" alt=""><div><b>Name TBA</b><span>Institution TBA</span></div></div>
+    <div class="org"><img src="../image/placeholder-person.svg" alt=""><div><b>Name TBA</b><span>Institution TBA</span></div></div>
+    <div class="org"><img src="../image/placeholder-person.svg" alt=""><div><b>Name TBA</b><span>Institution TBA</span></div></div>
+    <div class="org"><img src="../image/placeholder-person.svg" alt=""><div><b>Name TBA</b><span>Institution TBA</span></div></div>
+    <div class="org"><img src="../image/placeholder-person.svg" alt=""><div><b>Name TBA</b><span>Institution TBA</span></div></div>
+    <div class="org contact">
+      <p class="contact-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</p>
+      <p class="contact-mail">Email TBA</p>
+      <p class="contact-name">Name TBA</p>
+    </div>
+  </div>
+  <aside class="notes">[Organizer thanks, to be added.]</aside>
+</section>
+
+<section class="slide" data-title="Program Committee" data-session="closing">
+  <div class="head"><p class="eyebrow">Thank you</p><h2>Program Committee</h2></div>
+  <ul class="pc"><li>To be announced</li></ul>
+  <aside class="notes">[Program committee thanks, to be added.]</aside>
+</section>
+
+</main>
+
+<div class="chrome" id="chrome">
+  <div class="progress"><i id="progress"></i></div>
+  <div class="bar">
+    <span class="count" id="count"></span>
+    <button id="b-grid">Grid<kbd>G</kbd></button>
+    <button id="b-notes">Notes<kbd>N</kbd></button>
+    <button id="b-full">Full screen<kbd>F</kbd></button>
+    <button id="b-pdf">Download PDF</button>
+    <button id="b-help">?</button>
+  </div>
+</div>
+<div class="help" id="help"><div>
+  <p><kbd>→</kbd><kbd>Space</kbd>next step or slide</p>
+  <p><kbd>←</kbd>previous</p>
+  <p><kbd>Home</kbd><kbd>End</kbd>first / last slide</p>
+  <p><kbd>G</kbd>slide grid · <kbd>N</kbd>chair notes · <kbd>F</kbd>full screen</p>
+  <p><kbd>?</kbd>this help · <kbd>Esc</kbd>close</p>
+</div></div>
+
+<script>
+// Day data. Edit here: sessions drive the Now / Next footer; papers drive the oral and poster slides.
+(() => {
+  const SESSIONS = [
+    { id: 'doors',    label: 'Doors open',             time: 'TBA' },
+    { id: 'opening',  label: 'Welcome',                time: 'TBA' },
+    { id: 'k1',       label: 'Keynote 1',              time: 'TBA' },
+    { id: 'coffee1',  label: 'Coffee break',           time: 'TBA' },
+    { id: 'oral',     label: 'Oral presentations',     time: 'TBA' },
+    { id: 'lunch',    label: 'Lunch',                  time: 'TBA' },
+    { id: 'k2',       label: 'Keynote 2',              time: 'TBA' },
+    { id: 'posters',  label: 'Poster session',         time: 'TBA' },
+    { id: 'k3',       label: 'Keynote 3',              time: 'TBA' },
+    { id: 'closing',  label: 'Closing & next steps',   time: 'TBA' },
+  ];
+
+  // Oral talks: set `oral` to the talk's position (1, 2, 3 …). Unmarked papers are listed as posters.
+  const ORAL_START = 'TBA', ORAL_MINUTES = 12; // set ORAL_START to 'HH:MM' once known
+  // To be filled in from 2027/tmp/accepted_paper.md (its Oral column gives the order), e.g.
+  // { oral: 1, title: "Paper title", authors: "Author One, Author Two" },
+  const PAPERS = [
+  ];
+
+  const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const deck = document.getElementById('deck');
+  const make = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return [...t.content.children]; };
+  const isTime = v => /^\d{1,2}:\d{2}$/.test(v || '');
+  const addMin = (hhmm, m) => { if (!isTime(hhmm)) return 'TBA'; const [h, mm] = hhmm.split(':').map(Number), t = h * 60 + mm + m; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+
+  const orals = PAPERS.filter(p => p.oral).sort((a, b) => a.oral - b.oral);
+  const posters = PAPERS; // oral papers also present a poster
+
+  const oralEnd = addMin(ORAL_START, orals.length * ORAL_MINUTES);
+  const oralSlides = orals.length
+    ? [`<section class="slide" data-title="Oral talks" data-session="oral" style="gap:20px;padding:56px 88px 150px">
+        <p class="countdown" data-from="${ORAL_START}" data-to="${oralEnd}"></p>
+        <div class="head"><p class="eyebrow">${ORAL_START} – ${oralEnd} · ${ORAL_MINUTES} minutes each, including questions</p><h2 class="orals-title">Oral presentations</h2></div>
+        <ol class="timeline orals">${orals.map((p, i) => {
+          const from = addMin(ORAL_START, i * ORAL_MINUTES), to = addMin(from, ORAL_MINUTES);
+          return `<li><span class="time">${from} – ${to}</span><span class="event">${esc(p.title)}<small>${esc(p.authors)}</small></span></li>`;
+        }).join('')}</ol>
+        <aside class="notes">${orals.map((p, i) => `${addMin(ORAL_START, i * ORAL_MINUTES)}: ${i === 0 ? 'Our first' : i === orals.length - 1 ? 'Our last' : 'Next'} talk is “${esc(p.title)}” by ${esc(p.authors)}.`).join(' ')} [${ORAL_MINUTES} minutes each including questions; keep this slide on screen for the whole session.]</aside>
+      </section>`]
+    : [];
+
+  // All posters on one slide; the short name before a colon or question mark is set in bold.
+  const perSlide = 26, pages = Math.ceil(posters.length / perSlide);
+  const titleHtml = t => { const m = t.match(/^(.{3,60}?[:?]) (.+)$/); return m ? `<strong>${esc(m[1])}</strong> ${esc(m[2])}` : esc(t); };
+  const posterSlides = Array.from({ length: pages }, (_, k) => {
+    const chunk = posters.slice(k * perSlide, (k + 1) * perSlide);
+    return `<section class="slide" data-title="${pages > 1 ? `Posters ${k + 1}/${pages}` : 'Posters'}" data-session="posters" style="gap:20px;padding:56px 88px 150px">
+      <div class="head">${pages > 1 ? `<p class="eyebrow">${k + 1} of ${pages}</p>` : ''}<h2 class="posters-title">Posters</h2></div>
+      <ol class="posters readable">${chunk.map((p, j) => `<li><b>${k * perSlide + j + 1}</b><span class="t">${titleHtml(p.title)}</span></li>`).join('')}</ol>
+      <aside class="notes">[Numbers are list positions, not board numbers.] Authors: ${chunk.map((p, j) => `${k * perSlide + j + 1}. ${esc(p.authors)}`).join(' · ')}</aside>
+    </section>`;
+  });
+
+  for (const [key, list] of [['orals', oralSlides], ['posters', posterSlides]]) {
+    const slot = deck.querySelector(`[data-generate="${key}"]`);
+    slot.replaceWith(...list.flatMap(make));
+  }
+
+  // Now / Next footer on every slide.
+  const index = Object.fromEntries(SESSIONS.map((s, i) => [s.id, i]));
+  deck.querySelectorAll('.slide[data-session]').forEach(slide => {
+    if (slide.dataset.session === 'end' || slide.classList.contains('pause')) return;
+    const i = index[slide.dataset.session], now = SESSIONS[i], next = SESSIONS[i + 1];
+    const foot = document.createElement('div');
+    foot.className = 'foot';
+    foot.innerHTML = `<span><span class="tag">Now</span><b>${esc(now.label)}</b>${now.time ? ' · ' + now.time : ''}</span>`
+      + (next ? `<span><span class="tag">Next</span><b>${esc(next.label)}</b>${next.time ? ' · ' + next.time.split(' – ')[0] : ''}</span>` : '<span></span>');
+    slide.append(foot);
+  });
+
+  // Live clock in the top-right corner of every slide, after the talk countdown if there is one.
+  deck.querySelectorAll('.slide').forEach(slide => {
+    const corner = document.createElement('div'), clock = document.createElement('span');
+    corner.className = 'corner';
+    clock.className = 'clock';
+    const countdown = slide.querySelector('.countdown');
+    if (countdown) corner.append(countdown);
+    corner.append(clock);
+    slide.append(corner);
+  });
+
+  // Live countdowns: "in 12 min" until an HH:MM on this computer's clock.
+  function tickUntil() {
+    const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+    document.querySelectorAll('[data-until]').forEach(el => {
+      if (!isTime(el.dataset.until)) { el.textContent = ''; return; }
+      const [h, m] = el.dataset.until.split(':').map(Number), left = h * 60 + m - mins;
+      const text = left > 60 ? '' : left > 1 ? `starts in ${left} minutes` : left === 1 ? 'starts in 1 minute' : 'starting now';
+      el.textContent = text && (el.dataset.sep || '') + text;
+    });
+  }
+  tickUntil();
+  setInterval(tickUntil, 15000);
+
+  // Demo time for the live agenda only: it plays the day from `from` to `to`, jumping `step`
+  // minutes every five seconds, then starts over. Set AGENDA_DEMO = null for the real clock.
+  const AGENDA_DEMO = null; // e.g. { from: '08:50', to: '17:40', step: 10 } to test
+  const testNow = AGENDA_DEMO && (() => {
+    const t0 = Date.now(), at = hhmm => { const [h, m] = hhmm.split(':').map(Number); return new Date(2027, 0, 1, h, m).getTime(); };
+    const from = at(AGENDA_DEMO.from), to = at(AGENDA_DEMO.to), step = AGENDA_DEMO.step * 60000, jumps = Math.ceil((to - from) / step) + 1;
+    return () => {
+      const ran = Date.now() - t0;
+      return new Date(Math.min(from + (Math.floor(ran / 5000) % jumps) * step + ran % 5000, to));
+    };
+  })();
+  const nowFor = el => (testNow && el.closest('[data-test-time]') ? testNow() : new Date());
+
+  // Talk countdowns: time left in the slot, from this computer's clock.
+  const toSec = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 3600 + m * 60; };
+  const two = n => String(n).padStart(2, '0');
+  function tickTalks() {
+    const d = new Date(), now = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+    document.querySelectorAll('.clock').forEach(el => {
+      const t = nowFor(el);
+      el.innerHTML = `${two(t.getHours())}:${two(t.getMinutes())}<span>:${two(t.getSeconds())}</span>`;
+    });
+    document.querySelectorAll('.countdown[data-to]').forEach(el => {
+      el.classList.remove('warn');
+      if (!isTime(el.dataset.from) || !isTime(el.dataset.to)) { el.textContent = ''; return; }
+      const from = toSec(el.dataset.from), to = toSec(el.dataset.to);
+      if (now < from) {
+        const mins = Math.ceil((from - now) / 60);
+        el.innerHTML = mins > 60 ? '' : `Starts in <b>${mins} min</b>`;
+      } else if (now < to) {
+        const left = to - now;
+        el.innerHTML = `<b>${two(Math.floor(left / 60))}:${two(left % 60)}</b> left`;
+        if (left <= 300) el.classList.add('warn');
+      } else {
+        el.textContent = '';
+      }
+    });
+  }
+  tickTalks();
+  setInterval(tickTalks, 1000);
+
+  // The focused item's name is set large; shrink it until it fits on one line.
+  function fitEvent(li) {
+    const ev = li.querySelector('.event');
+    if (!li.classList.contains('focus')) { ev.style.fontSize = ''; delete li.dataset.fit; return; }
+    if (li.dataset.fit || !ev.clientWidth) return;
+    const probe = ev.cloneNode(true), cs = getComputedStyle(ev);
+    probe.style.cssText = 'position:absolute;visibility:hidden;animation:none;white-space:nowrap;padding:0;font-size:96px';
+    li.append(probe);
+    const room = ev.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    let size = 96;
+    while (probe.scrollWidth > room && size > 56) probe.style.fontSize = (size -= 2) + 'px';
+    probe.remove();
+    ev.style.fontSize = size + 'px';
+    li.dataset.fit = '1';
+  }
+
+  // Slide the list so the focused item and the one after it sit in the middle of the slide.
+  function centerAgenda(list, target) {
+    const view = list.parentElement, last = target.nextElementSibling || target;
+    if (!view.clientHeight) return;
+    const middle = view.closest('.slide').offsetHeight / 2 - view.offsetTop;
+    const y = (target.offsetTop + last.offsetTop + last.offsetHeight) / 2 - middle;
+    list.style.transform = `translateY(${-y}px)`;
+  }
+
+  // While an item runs (or is picked with the buttons), the agenda shows it full screen: a copy of the
+  // keynote's slide, or a title card built from the row's data-kind / data-title / data-note.
+  function showSpotlight(list, focus) {
+    const slide = list.closest('.slide'), box = slide.querySelector('.agenda-spot');
+    const on = focus.classList.contains('now') || 'pick' in list.dataset;
+    slide.classList.toggle('spot-mode', on);
+    if (!on) return;
+    if (box.dataset.for !== focus.dataset.from) {
+      const src = focus.dataset.slide && [...document.querySelectorAll('.slide')].find(sl => sl.dataset.title === focus.dataset.slide);
+      const next = focus.nextElementSibling;
+      box.innerHTML = src ? '' : `<div class="spot"><span class="pill">${esc(focus.dataset.kind || '')}</span>
+        <h1>${focus.dataset.title ? esc(focus.dataset.title) : focus.querySelector('.event').innerHTML}</h1>
+        ${focus.dataset.note ? `<p class="lead">${esc(focus.dataset.note)}</p>` : ''}</div>`;
+      if (src) box.append(src.querySelector('.speaker').cloneNode(true));
+      box.insertAdjacentHTML('beforeend', `<div class="kn-bar"><p class="kn-left"></p>${next
+        ? `<p class="kn-next"><small class="kn-label">Up next</small>${next.querySelector('.event').innerHTML} <span>· ${next.dataset.from}</span></p>` : ''}</div>`);
+      box.dataset.for = focus.dataset.from;
+    }
+    box.querySelector('.kn-left').innerHTML = focus.querySelector('.status').innerHTML;
+  }
+
+  // Live agenda: each row is done, running or upcoming (time until it starts). A running
+  // keynote counts down; other running items show when they end.
+  function tickAgenda() {
+    document.querySelectorAll('.timeline.live').forEach(list => { const rows = [...list.children]; rows.forEach(li => {
+      const d = nowFor(li), now = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
+      const status = li.querySelector('.status');
+      if (!isTime(li.dataset.from) || !isTime(li.dataset.to)) { li.classList.remove('past', 'now'); status.textContent = 'TBA'; return; }
+      const from = toSec(li.dataset.from), to = toSec(li.dataset.to);
+      li.classList.toggle('past', now >= to);
+      li.classList.toggle('now', now >= from && now < to);
+      if (now >= to) status.textContent = 'Done';
+      else if (now >= from && !li.classList.contains('keynote')) status.innerHTML = `until <strong>${li.dataset.to}</strong>`;
+      else if (now >= from) {
+        const left = to - now, mmss = `${two(Math.floor(left / 60))}:${two(left % 60)}`, b = status.querySelector('b');
+        if (b) b.textContent = mmss; else status.innerHTML = `<b>${mmss}</b> left`;
+      }
+      else {
+        const mins = Math.ceil((from - now) / 60), h = Math.floor(mins / 60);
+        status.textContent = `in ${h ? `${h} h ${two(mins % 60)} min` : `${mins} min`}`;
+      }
+    });
+    // Focus: the item picked with the buttons, else the running item, else the next one, else the last.
+    const focus = rows[list.dataset.pick] || list.querySelector('li.now') || rows.find(li => !li.classList.contains('past')) || rows[rows.length - 1];
+    list.closest('.slide').querySelector('.agenda-ctl [data-step="0"]').classList.toggle('on', !('pick' in list.dataset));
+    rows.forEach(li => { li.classList.toggle('focus', li === focus); li.classList.toggle('next', li === focus.nextElementSibling); fitEvent(li); });
+    centerAgenda(list, focus);
+    showSpotlight(list, focus);
+    });
+  }
+  tickAgenda();
+  setInterval(tickAgenda, 1000);
+
+  // Agenda buttons: step to the previous / next item by hand, or go back to following the clock.
+  document.querySelectorAll('.agenda-ctl').forEach(ctl => {
+    const list = ctl.closest('.slide').querySelector('.timeline.live');
+    ctl.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      b.blur();
+      const step = Number(b.dataset.step), rows = [...list.children];
+      if (!step) delete list.dataset.pick;
+      else list.dataset.pick = Math.max(0, Math.min(rows.length - 1, rows.indexOf(list.querySelector('li.focus')) + step));
+      tickAgenda();
+    });
+  });
+})();
+
+(() => {
+  const DECK_TITLE = document.querySelector('title').textContent;
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  // Wrap each slide in a scaled frame.
+  slides.forEach((s, i) => {
+    const f = document.createElement('div');
+    f.className = 'frame';
+    s.replaceWith(f);
+    f.append(s);
+    const label = document.createElement('span');
+    label.className = 'label';
+    label.textContent = `${i + 1} · ${s.dataset.title || ''}`;
+    f.append(label);
+    f.addEventListener('click', () => { if (document.body.classList.contains('grid')) { go(i, Infinity); toggleGrid(false); } });
+  });
+  const frames = slides.map(s => s.parentElement);
+  const stepsOf = i => [...slides[i].querySelectorAll('.step')];
+
+  let cur = 0, step = 0, slideStarted = Date.now();
+  const parse = () => {
+    const m = location.hash.match(/^#(\d+)(?:\.(\d+))?$/);
+    if (!m) return [0, 0];
+    const i = Math.min(Math.max(+m[1] - 1, 0), slides.length - 1);
+    return [i, Math.min(+(m[2] || 0), stepsOf(i).length)];
+  };
+
+  function fit() {
+    if (document.body.classList.contains('grid')) {
+      const cols = innerWidth > 1400 ? 4 : innerWidth > 900 ? 3 : innerWidth > 560 ? 2 : 1;
+      root.style.setProperty('--s', ((innerWidth - 80 - (cols - 1) * 28) / cols / 1920).toFixed(4));
+    } else {
+      root.style.setProperty('--s', Math.min(innerWidth / 1920, innerHeight / 1080).toFixed(4));
+    }
+  }
+
+  function countUp(el) {
+    const end = +el.dataset.count;
+    if (reduce || !end) { el.textContent = end; return; }
+    const t0 = performance.now(), dur = 900;
+    const tick = t => {
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function render(enter) {
+    frames.forEach((f, i) => f.classList.toggle('active', i === cur));
+    stepsOf(cur).forEach((el, k) => el.classList.toggle('shown', k < step));
+    if (enter) { slides[cur].querySelectorAll('[data-count]').forEach(countUp); slideStarted = Date.now(); }
+    const hash = `#${cur + 1}${step ? '.' + step : ''}`;
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+    document.getElementById('count').textContent = `${cur + 1} / ${slides.length} · ${slides[cur].dataset.title || ''}`;
+    document.getElementById('progress').style.width = `${((cur + 1) / slides.length) * 100}%`;
+    document.title = `${cur + 1}. ${slides[cur].dataset.title} · ${DECK_TITLE}`;
+    updateNotes();
+  }
+
+  function go(i, s = 0) {
+    i = Math.min(Math.max(i, 0), slides.length - 1);
+    const enter = i !== cur;
+    cur = i;
+    step = Math.min(s, stepsOf(i).length);
+    render(enter);
+  }
+  const next = () => step < stepsOf(cur).length ? (step++, render(false)) : go(cur + 1);
+  const prev = () => step > 0 ? (step--, render(false)) : go(cur - 1, Infinity);
+
+  function toggleGrid(on = !document.body.classList.contains('grid')) {
+    document.body.classList.toggle('grid', on);
+    fit();
+    if (on) frames[cur].scrollIntoView({ block: 'center' });
+  }
+  const toggleFull = () => document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen?.();
+  const help = document.getElementById('help');
+
+  // Chair notes window: current slide notes, next slide, clock and time on this slide.
+  let notesWin = null;
+  function openNotes() {
+    notesWin = window.open('', 'deck-notes', 'width=960,height=720');
+    if (!notesWin) return;
+    const d = notesWin.document;
+    d.open();
+    d.write(`<!doctype html><title>Chair notes</title><style>
+      body{margin:0;padding:32px;background:#F8FAFC;color:#374151;font:20px/1.55 Inter,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+      .top{display:flex;justify-content:space-between;font:600 18px ui-monospace,monospace;color:#52657A}
+      h1{font-size:34px;margin:18px 0 6px;color:#1A2A4A} #step{color:#2E6DA4;font:16px ui-monospace,monospace}
+      #notes{font-size:24px;margin:22px 0;max-width:62ch} .next{border-top:1px solid #DFE5ED;padding-top:16px;color:#52657A}
+      #timer{color:#2E6DA4}</style>
+      <div class="top"><span id="pos"></span><span>on this slide <span id="timer"></span> · <span id="clock"></span></span></div>
+      <h1 id="cur"></h1><div id="step"></div><p id="notes"></p><p class="next">Next: <b id="next"></b></p>`);
+    d.close();
+    d.addEventListener('keydown', onKey);
+    updateNotes();
+  }
+  function updateNotes() {
+    if (!notesWin || notesWin.closed) return;
+    const d = notesWin.document, $ = id => d.getElementById(id);
+    if (!$('cur')) return;
+    const n = stepsOf(cur).length;
+    $('pos').textContent = `Slide ${cur + 1} of ${slides.length}`;
+    $('cur').textContent = slides[cur].dataset.title;
+    $('step').textContent = n ? `Build ${step} of ${n}` : '';
+    $('notes').textContent = slides[cur].querySelector('aside.notes')?.textContent.trim() || '(no notes)';
+    $('next').textContent = slides[cur + 1]?.dataset.title || 'End';
+  }
+  setInterval(() => {
+    if (!notesWin || notesWin.closed) return;
+    const d = notesWin.document, e = Math.floor((Date.now() - slideStarted) / 1000);
+    const c = d.getElementById('clock'), t = d.getElementById('timer');
+    if (c) c.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    if (t) t.textContent = `${String(Math.floor(e / 60)).padStart(2, '0')}:${String(e % 60).padStart(2, '0')}`;
+  }, 1000);
+
+  function onKey(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (help.classList.contains('open') && k !== '?') { help.classList.remove('open'); return; }
+    if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1, Infinity);
+    else if (k === 'g' || k === 'G') toggleGrid();
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === 'n' || k === 'N') openNotes();
+    else if (k === '?') help.classList.toggle('open');
+    else if (k === 'Escape') toggleGrid(false);
+  }
+  document.addEventListener('keydown', onKey);
+
+  // Swipe on touch screens.
+  let tx = null, ty = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (tx === null || document.body.classList.contains('grid')) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : prev)();
+    tx = null;
+  });
+
+  // Hide the toolbar while presenting.
+  let idle;
+  addEventListener('mousemove', () => {
+    document.body.classList.remove('idle');
+    clearTimeout(idle);
+    idle = setTimeout(() => document.body.classList.add('idle'), 2200);
+  });
+
+  document.getElementById('b-grid').onclick = () => toggleGrid();
+  document.getElementById('b-notes').onclick = openNotes;
+  document.getElementById('b-full').onclick = toggleFull;
+  document.getElementById('b-pdf').onclick = () => window.print();
+  document.getElementById('b-help').onclick = () => help.classList.toggle('open');
+  help.onclick = () => help.classList.remove('open');
+
+  // Print: every slide on its own page with builds and counters finished.
+  addEventListener('beforeprint', () => {
+    root.style.setProperty('--s', 1);
+    deck.querySelectorAll('[data-count]').forEach(el => el.textContent = el.dataset.count);
+  });
+  addEventListener('afterprint', fit);
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => { const [i, s] = parse(); if (i !== cur || s !== step) go(i, s); });
+
+  fit();
+  const [i0, s0] = parse();
+  cur = -1;
+  go(i0, s0);
+  idle = setTimeout(() => document.body.classList.add('idle'), 2200);
+})();
+</script>
+</body>
+</html>

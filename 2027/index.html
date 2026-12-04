@@ -328,41 +328,6 @@
       scroll-margin-top: 130px;
     }
 
-    .paper-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #cbd5e1;
-    }
-
-    .paper-tabs button {
-      border: 0;
-      border-bottom: 3px solid transparent;
-      background: transparent;
-      padding: 12px 16px;
-      color: #52657a;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .paper-tabs button[aria-selected="true"] {
-      color: #2e6da4;
-      border-bottom-color: #2e6da4;
-      background: #e8eff7;
-    }
-
-    @media (max-width: 767px) {
-      .paper-tabs { gap: 0; overflow-x: auto; scrollbar-width: none; }
-      .paper-tabs::-webkit-scrollbar { display: none; }
-      .paper-tabs button { flex: 0 0 auto; padding: 10px 12px; font-size: 14px; white-space: nowrap; }
-    }
-
-    .paper-tabs button:focus-visible {
-      outline: 2px solid #2e6da4;
-      outline-offset: 2px;
-    }
-
     .paper-panel[hidden] {
       display: none;
     }
@@ -767,13 +732,14 @@
 
 
   <header class="conference-header" id="home">
+  <img class="hero-illustration" src="image/golden-gate.svg" alt="" width="1400" height="600" decoding="async">
   <div class="hero-banner">
     <div class="hero-copy">
       <p class="hero-eyebrow">NAACL 2027 Workshop</p>
       <h1>The 12th Workshop on<br class="hero-title-break"> Natural User-generated Text <span class="workshop-acronym">(W-NUT)</span></h1>
       <ul class="hero-meta">
-        <li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3v3H8z"/></svg><span><strong>Date TBA</strong><small>collocated with NAACL 2027</small></span></li>
-        <li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg><span><strong>San Francisco, USA</strong><small>Venue TBA</small></span></li>
+        <li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3v3H8z"/></svg><span><strong>Date to be announced</strong><small>collocated with NAACL 2027</small></span></li>
+        <li><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg><span><strong>San Francisco, USA</strong><small>Venue to be announced</small></span></li>
       </ul>
     </div>
   </div>
@@ -788,10 +754,13 @@
         aria-controls="section-links">On this page <span aria-hidden="true">▾</span></button>
       <ul id="section-links">
         <li><a href="#overview">Overview</a></li>
-        <li><a href="#call">Call for Papers</a></li>
         <li><a href="#dates">Important Dates</a></li>
+        <li hidden><a href="#schedule">Workshop Schedule</a></li>
+        <li><a href="#call">Call for Papers</a></li>
+        <li hidden><a href="#papers">Accepted Papers</a></li>
         <li><a href="#talks">Invited Talks</a></li>
         <li><a href="#organizers">Organizers</a></li>
+        <li><a href="#committee">Program Committee</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="../history/">Previous Editions</a></li>
       </ul>
@@ -799,10 +768,11 @@
     <main class="content" id="main-content" tabindex="-1">
 
       <div class="intro-section" id="overview">
-        <img class="intro-illustration" src="image/golden-gate.svg" alt="" width="1400" height="600" decoding="async">
         <h3>From Noisy Text to Real-World Applications of LLMs</h3>
-        <p>The WNUT workshop on language by people. We focus on language as it occurs in the real world, from noisy text
-          to real-world applications of LLMs.</p>
+        <p>W-NUT is a workshop about language as people actually write it: on social media, in forums, chats and
+          reviews. That language is messy, creative and always changing, and we want to understand how NLP systems,
+          including today's LLMs, handle it. In 2027 we return to NAACL, this time in San Francisco. We would love to
+          see your work there.</p>
         <div class="intro-actions">
           <a class="button-primary" href="#call">Call for Papers &rarr;</a>
           <a class="button-secondary" href="#dates">Important Dates</a>
@@ -810,18 +780,79 @@
       </div>
 
 
-      <div class="event-tables">
-        <h2 id="program">Call for Papers</h2>
-        <div class="paper-tabs" role="tablist" aria-label="Call for papers">
-          <button type="button" id="call-tab" role="tab" aria-selected="true"
-            aria-controls="call" tabindex="0">Call for Papers</button>
-          <button type="button" id="dates-tab" role="tab" aria-selected="false"
-            aria-controls="dates" tabindex="-1">Important Dates</button>
+      <div class="event-tables tab-group">
+        <div class="paper-tabs" role="tablist" aria-label="Dates and schedule">
+          <button type="button" id="dates-tab" role="tab" aria-selected="true" aria-controls="dates" tabindex="0">Important Dates</button>
+          <!-- Shown muted with a "soon" label until it has content: then drop class="tab-soon" and the <small> label
+               (and remove `hidden` from its menu link). Add `hidden` to this button to hide the tab completely. -->
+          <button type="button" id="schedule-tab" class="tab-soon" role="tab" aria-selected="false" aria-controls="schedule" tabindex="-1">Workshop Schedule <small>soon</small></button>
         </div>
 
+        <section id="dates" class="content-section paper-panel" role="tabpanel" aria-labelledby="dates-tab" tabindex="0">
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Event</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="white-space: nowrap;">February 5, 2027</td>
+                  <td>Paper Submission Deadline</td>
+                </tr>
+                <tr>
+                  <td class="date-tba" style="white-space: nowrap;">TBA</td>
+                  <td>ARR Commitment Deadline</td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">March 26, 2027</td>
+                  <td>Acceptance Notification</td>
+                </tr>
+                <tr>
+                  <td style="white-space: nowrap;">April 16, 2027</td>
+                  <td>Camera-Ready Deadline</td>
+                </tr>
+                <tr>
+                  <td class="date-tba" style="white-space: nowrap;">TBA</td>
+                  <td>NAACL 2027 Findings Deadline</td>
+                </tr>
+                <tr class="is-talk">
+                  <td class="date-tba" style="white-space: nowrap;">TBA</td>
+                  <td>Workshop Day</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-        <section id="call" class="content-section paper-panel" role="tabpanel"
-          aria-labelledby="call-tab" tabindex="0">
+        <section id="schedule" class="content-section paper-panel" role="tabpanel" aria-labelledby="schedule-tab" tabindex="0" hidden>
+          <p class="schedule-date">Date TBA &middot; Room TBA</p>
+          <ol class="schedule-timeline">
+            <li class="timeline-item timeline-break"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Welcome</div></li>
+            <li class="timeline-item"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Keynote 1: Speaker TBA<span class="schedule-talk">Talk title TBA</span></div></li>
+            <li class="timeline-item timeline-break"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Coffee Break &amp; Networking</div></li>
+            <li class="timeline-item"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Oral Presentations<span class="timeline-room">Talks TBA</span></div></li>
+            <li class="timeline-item timeline-break"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Lunch</div></li>
+            <li class="timeline-item"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Keynote 2: Speaker TBA<span class="schedule-talk">Talk title TBA</span></div></li>
+            <li class="timeline-item"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Poster Session</div></li>
+            <li class="timeline-item timeline-break"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Coffee Break &amp; Networking</div></li>
+            <li class="timeline-item"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Keynote 3: Speaker TBA<span class="schedule-talk">Talk title TBA</span></div></li>
+            <li class="timeline-item"><span class="timeline-time is-tba">TBA</span><div class="timeline-event">Closing &amp; Next Steps</div></li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="event-tables tab-group">
+        <div class="paper-tabs" role="tablist" aria-label="Call for papers and accepted papers">
+          <button type="button" id="call-tab" role="tab" aria-selected="true" aria-controls="call" tabindex="0">Call for Papers</button>
+          <!-- Shown muted with a "soon" label until it has content: then drop class="tab-soon" and the <small> label
+               (and remove `hidden` from its menu link). Add `hidden` to this button to hide the tab completely. -->
+          <button type="button" id="papers-tab" class="tab-soon" role="tab" aria-selected="false" aria-controls="papers" tabindex="-1">Accepted Papers <small>soon</small></button>
+        </div>
+
+        <section id="call" class="content-section paper-panel" role="tabpanel" aria-labelledby="call-tab" tabindex="0">
           <p>We seek submissions of <strong>long and short papers on original and unpublished work (same page limit as the
               NAACL 2027 main conference)</strong>. All accepted submissions will be presented as talks and/or posters at
             the workshop, following the NAACL 2027 main conference.</p>
@@ -874,14 +905,13 @@
             cross-platform variations, and the unique characteristics of user-generated text across different communities.
           </p>
           <p>Submissions should conform to the <a href="https://github.com/acl-org/acl-style-files">ACL style
-              guidelines</a>. Long and short paper submissions must be anonymized. Please submit your papers via:
-          </p>
-          <p><em>The submission link will be announced soon.</em></p>
+              guidelines</a>. Long and short paper submissions must be anonymized. The submission link will go up here when
+            submissions open.</p>
           <p><strong>Double Submission Policy:</strong> Papers that have been or will be submitted to other meetings or
             publications must indicate at submission time. Authors of a paper accepted for presentation must notify the
             workshop organizers by the camera-ready deadline as to whether the paper will be presented or withdrawn.</p>
 
-          <p><strong>NAACL 2027 Findings:</strong> Details on presenting NAACL 2027 Findings papers at W-NUT will be announced.</p>
+          <p><strong>NAACL 2027 Findings:</strong> If you have a NAACL 2027 Findings paper and want to present it at W-NUT, we will share how to sign up closer to the deadline.</p>
 
 
 
@@ -890,55 +920,29 @@
 
         </section>
 
-        <section id="dates" class="content-section paper-panel" role="tabpanel"
-          aria-labelledby="dates-tab" tabindex="0" hidden>
-          <div class="table-responsive">
-            <table class="table table-striped">
-              <thead>
-                <tr>
-                  <th scope="col">Date</th>
-                  <th scope="col">Event</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td style="white-space: nowrap;">TBA</td>
-                  <td>Paper Submission Deadline</td>
-                </tr>
-                <tr>
-                  <td style="white-space: nowrap;">TBA</td>
-                  <td>ARR Commitment Deadline</td>
-                </tr>
-                <tr>
-                  <td style="white-space: nowrap;">TBA</td>
-                  <td>Acceptance Notification</td>
-                </tr>
-                <tr>
-                  <td style="white-space: nowrap;">TBA</td>
-                  <td>Camera-Ready Deadline</td>
-                </tr>
-                <tr>
-                  <td style="white-space: nowrap;">TBA</td>
-                  <td>NAACL 2027 Findings Deadline</td>
-                </tr>
-                <tr class="is-talk">
-                  <td style="white-space: nowrap;">TBA</td>
-                  <td>Workshop Day</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <section id="papers" class="content-section paper-panel" role="tabpanel" aria-labelledby="papers-tab" tabindex="0" hidden>
+          <p class="papers-summary">TBA accepted papers, listed alphabetically by title.</p>
+          <ul id="papers-list" class="directory-list papers-list">
+            <li class="directory-item">
+              <h3 class="directory-title">Paper title TBA</h3>
+              <p class="directory-meta">Authors TBA</p>
+            </li>
+            <li class="directory-item">
+              <h3 class="directory-title">Paper title TBA</h3>
+              <p class="directory-meta">Authors TBA</p>
+            </li>
+          </ul>
         </section>
 
       </div>
 
       <section class="content-section" aria-labelledby="talks">
-        <h2 id="talks">Invited Talks</h2>
-        <p class="talk-abstract is-pending">Invited speakers will be announced soon.</p>
+        <h2 id="talks" class="tab-heading"><span>Invited Talks</span></h2>
+        <p class="talk-abstract is-pending">We are inviting speakers now and will post the names here once they confirm.</p>
       </section>
 
       <section class="content-section" aria-labelledby="organizers">
-        <h2 id="organizers">Organizers</h2>
+        <h2 id="organizers" class="tab-heading"><span>Organizers</span></h2>
         <div class="organizer-grid">
           <div class="organizer-card">
             <img src="image/JinYeong.jpg" alt="JinYeong Bak">
@@ -978,13 +982,27 @@
         </div>
       </section>
 
-      <section class="content-section" aria-labelledby="contact">
-        <h2 id="contact">Contact</h2>
-        <p class="contact-card"><span class="contact-name">JinYeong Bak</span>
-          <a href="mailto:jy.bak@skku.edu">jy.bak@skku.edu</a></p>
+      <section class="content-section" aria-labelledby="committee">
+        <h2 id="committee" class="tab-heading"><span>Program Committee</span></h2>
+        <p class="talk-abstract is-pending">We will thank the W-NUT 2027 program committee members here after the review process. Members will be listed alphabetically by first name.</p>
+        <!-- When the committee is known (from tmp/committee.md), replace the line above with:
+        <p>We thank the W-NUT 2027 program committee members for their contributions to the review process. Members are listed alphabetically by first name.</p>
+        <div class="directory committee-directory">
+          <ul id="committee-list" class="directory-list committee-list">
+            <li class="directory-item">
+              <p class="directory-title">First Last</p>
+              <p class="directory-meta">Affiliation</p>
+            </li>
+          </ul>
+        </div>
+        -->
+      </section>
 
-
-
+      <section class="content-section contact-section" aria-labelledby="contact">
+        <a class="contact-card" href="mailto:jy.bak@skku.edu">
+          <span class="contact-line"><span class="contact-label" id="contact">Contact</span> <span class="contact-name">JinYeong Bak</span> <span aria-hidden="true">&rarr;</span></span>
+          <small>jy.bak@skku.edu</small>
+        </a>
       </section>
 
       <div class="page-footer">
@@ -997,9 +1015,12 @@
   </div>
 
   <script>
-    const tabHashes = ['#call', '#dates'];
+    // Tab groups: (Important Dates | Workshop Schedule) and (Call for Papers | Accepted Papers).
+    // A tab with the `hidden` attribute is not shown or selectable until `hidden` is removed.
+    const tabHashes = ['#dates', '#schedule', '#call', '#papers'];
 
     function selectPaperTab(tab) {
+      if (!tab || tab.hidden) return;
       const groupTabs = Array.from(tab.closest('.paper-tabs').querySelectorAll('[role="tab"]'));
       groupTabs.forEach(function (item) {
         const selected = item === tab;
@@ -1010,47 +1031,39 @@
     }
 
     function showPaperTabForHash() {
-      if (tabHashes.includes(window.location.hash)) {
-        selectPaperTab(document.getElementById(window.location.hash.slice(1) + '-tab'));
+      if (!tabHashes.includes(window.location.hash)) return;
+      const tab = document.getElementById(window.location.hash.slice(1) + '-tab');
+      if (tab && !tab.hidden) {
+        selectPaperTab(tab);
+        document.querySelector(window.location.hash).scrollIntoView();
       }
     }
 
     document.querySelectorAll('.paper-tabs').forEach(function (group) {
-      const groupTabs = Array.from(group.querySelectorAll('[role="tab"]'));
-      groupTabs.forEach(function (tab, index) {
-        tab.addEventListener('click', function () {
-          selectPaperTab(tab);
-        });
+      const visibleTabs = function () { return Array.from(group.querySelectorAll('[role="tab"]')).filter(function (t) { return !t.hidden; }); };
+      group.querySelectorAll('[role="tab"]').forEach(function (tab) {
+        tab.addEventListener('click', function () { selectPaperTab(tab); });
         tab.addEventListener('keydown', function (event) {
+          const tabs = visibleTabs(), index = tabs.indexOf(tab);
           let nextIndex;
-          if (event.key === 'ArrowRight') nextIndex = (index + 1) % groupTabs.length;
-          else if (event.key === 'ArrowLeft') nextIndex = (index + groupTabs.length - 1) % groupTabs.length;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') nextIndex = (index + tabs.length - 1) % tabs.length;
           else if (event.key === 'Home') nextIndex = 0;
-          else if (event.key === 'End') nextIndex = groupTabs.length - 1;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
           else return;
           event.preventDefault();
-          groupTabs[nextIndex].focus();
-          groupTabs[nextIndex].click();
+          tabs[nextIndex].focus();
+          tabs[nextIndex].click();
         });
       });
+      selectPaperTab(visibleTabs()[0]);
     });
 
     document.querySelectorAll(tabHashes.map(function (hash) { return 'a[href="' + hash + '"]'; }).join(', ')).forEach(function (link) {
-      link.addEventListener('click', function () {
-        selectPaperTab(document.getElementById(link.hash.slice(1) + '-tab'));
-      });
+      link.addEventListener('click', function () { selectPaperTab(document.getElementById(link.hash.slice(1) + '-tab')); });
     });
-    window.addEventListener('hashchange', function () {
-      showPaperTabForHash();
-      if (tabHashes.includes(window.location.hash)) {
-        document.querySelector(window.location.hash).scrollIntoView();
-      }
-    });
-    selectPaperTab(document.getElementById('call-tab'));
+    window.addEventListener('hashchange', showPaperTabForHash);
     showPaperTabForHash();
-    if (tabHashes.includes(window.location.hash)) {
-      document.querySelector(window.location.hash).scrollIntoView();
-    }
 
     const sectionNav = document.querySelector('.section-nav');
     const navLinks = Array.from(sectionNav.querySelectorAll('a[href^="#"]'));
