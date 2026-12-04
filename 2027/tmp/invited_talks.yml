@@ -1,0 +1,23 @@
+- title: TBA
+  abstract_file: invited1.tex  # abstract and bio, in one file
+  speaker_name: TBA
+  institution: TBA
+  date: TBA  # format: 2027-MM-DD HH:MM:00
+  location: TBA
+  chair: TBA
+
+- title: TBA
+  abstract_file: invited2.tex  # abstract and bio, in one file
+  speaker_name: TBA
+  institution: TBA
+  date: TBA  # format: 2027-MM-DD HH:MM:00
+  location: TBA
+  chair: TBA
+
+- title: TBA
+  abstract_file: invited3.tex  # abstract and bio, in one file
+  speaker_name: TBA
+  institution: TBA
+  date: TBA  # format: 2027-MM-DD HH:MM:00
+  location: TBA
+  chair: TBA
