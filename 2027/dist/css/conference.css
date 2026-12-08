@@ -1,4 +1,4 @@
-/* W-NUT 2027 page styles. Loaded after the inline <style> in index.html, so these rules win. */
+/* W-NUT 2027 design overrides. Loaded after workshop.css, so these rules win. */
 
 :root { --ink: #1a2a4a; --blue: #2e6da4; --muted: #52657a; --line: #dfe5ed; }
 body { background: #f8fafc; color: #374151; font-size: 16px; line-height: 1.7; }
@@ -7,7 +7,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .ui-icon { width: 22px; height: 22px; flex-shrink: 0; }
 .skip-link { position: absolute; z-index: 100; top: 8px; left: 8px; padding: 12px; background: white; transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
-#overview, #talks, #schedule, #dates, #papers, #call { scroll-margin-top: 24px; }
+#overview, #talks { scroll-margin-top: 24px; }
+/* Tab headings sit above their panels; leave room for them when following section links. */
+#schedule, #dates, #papers, #call { scroll-margin-top: 80px; }
+@media (max-width: 600px) {
+  #schedule, #dates, #papers, #call { scroll-margin-top: 70px; }
+}
 
 /* ---------- Header: dark navy, like the "See you at W-NUT 2027" block on the 2026 page ---------- */
 .conference-header {
@@ -255,6 +260,8 @@ body { background: #eef2f6; }
 .paper-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
 .paper-tabs button:hover { color: var(--blue); }
 .paper-tabs button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* Anchor navigation can focus a whole panel; keep focus outlines on its controls instead. */
+.paper-panel:focus { outline: none; }
 .paper-tabs button[hidden], .paper-panel[hidden], .section-nav li[hidden] { display: none; }
 @media (max-width: 600px) {
   .paper-tabs { gap: 0; overflow-x: auto; scrollbar-width: none; }
